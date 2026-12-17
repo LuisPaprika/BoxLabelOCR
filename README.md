@@ -1,8 +1,11 @@
 # BoxLabelOCR
 
 Local OCR website with a Flask API backend and a separate HTML/CSS/JavaScript
-frontend. Upload an image to see detected words; select a word to highlight its
-location in the image. Uploaded files are processed in memory and are not saved.
+frontend. Upload one or more images as pages, choose a page to view its scan,
+read the full OCR text, or select a detected-word button to highlight its box.
+Use the confidence slider to filter the word buttons and image highlights; the
+full text remains unchanged. Uploaded files are processed in memory and are not
+saved.
 
 ## Run locally
 

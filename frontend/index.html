@@ -13,22 +13,22 @@
         <div>
           <p class="eyebrow">LOCAL IMAGE RECOGNITION</p>
           <h1>BoxLabel OCR</h1>
-          <p class="subtitle">Upload an image to detect and inspect its words.</p>
+          <p class="subtitle">Upload one or more page images to scan their text.</p>
         </div>
-        <label class="upload-button" for="image-input">Choose image</label>
-        <input id="image-input" type="file" accept="image/*" hidden>
+        <label class="upload-button" for="image-input">Choose pages</label>
+        <input id="image-input" type="file" accept="image/*" multiple hidden>
       </header>
 
-      <p id="status" class="status" role="status">Choose an image to get started.</p>
+      <p id="status" class="status" role="status">Choose one or more images to get started.</p>
 
       <section class="workspace" aria-label="OCR workspace">
         <article class="panel image-panel">
           <div class="panel-heading">
-            <h2>Image</h2>
-            <span class="hint">Select a word to highlight it</span>
+            <h2>Page image</h2>
+            <span id="page-label" class="hint"></span>
           </div>
           <div id="image-stage" class="image-stage empty">
-            <p id="image-placeholder">Your uploaded image will appear here.</p>
+            <p id="image-placeholder">Your selected page will appear here.</p>
             <div id="image-wrap" class="image-wrap" hidden>
               <img id="preview" alt="Uploaded image">
               <canvas id="boxes" aria-hidden="true"></canvas>
@@ -38,15 +38,31 @@
 
         <article class="panel results-panel">
           <div class="panel-heading">
-            <h2>Detected words</h2>
-            <span id="word-count" class="count"></span>
+            <h2>Scanned text</h2>
+            <span id="page-info" class="count"></span>
           </div>
-          <div id="results" class="word-list">
-            <p class="empty-message">OCR results will appear here.</p>
-          </div>
+          <nav id="page-selector" class="page-selector" aria-label="Choose a page" hidden></nav>
+          <textarea id="page-text" class="page-text" readonly spellcheck="false"
+            placeholder="The scanned text for the selected page will appear here."></textarea>
+          <section class="word-results" aria-label="Detected words">
+            <div class="word-results-heading">
+              <h3>Detected words</h3>
+              <span id="word-count" class="count"></span>
+            </div>
+            <div class="confidence-filter">
+              <label for="confidence-slider">
+                Minimum confidence <output id="confidence-value" for="confidence-slider">0%</output>
+              </label>
+              <input id="confidence-slider" type="range" min="0" max="100" step="1" value="0">
+              <p>Filters the word buttons and image highlights; full text stays unchanged.</p>
+            </div>
+            <div id="word-list" class="word-list">
+              <p class="empty-message">Detected words will appear here after scanning.</p>
+            </div>
+          </section>
         </article>
       </section>
-      <p class="footer-note">Images are processed locally and are not saved by this app.</p>
+      <p class="footer-note">Images are processed locally and are not saved by this app. Green outlines show detected text regions; select a word to highlight its box.</p>
     </main>
   </body>
 </html>

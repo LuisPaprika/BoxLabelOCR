@@ -176,15 +176,118 @@ h1 {
   pointer-events: none;
 }
 
+.page-selector {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  padding: 14px 18px 0;
+}
+
+.page-selector[hidden] {
+  display: none;
+}
+
+.page-button {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #dfe5ef;
+  border-radius: 9px;
+  color: #536078;
+  background: #fff;
+  cursor: pointer;
+}
+
+.page-button:hover {
+  border-color: #8b98db;
+  background: #f7f8ff;
+}
+
+.page-button.active {
+  border-color: #5368c9;
+  color: #3448a5;
+  background: #eef0ff;
+  box-shadow: 0 0 0 2px rgb(83 104 201 / 12%);
+}
+
+.page-button.failed {
+  border-color: #f0a5a0;
+  color: #b42318;
+}
+
+.page-text {
+  display: block;
+  width: calc(100% - 36px);
+  min-height: 260px;
+  max-height: 75vh;
+  margin: 18px;
+  padding: 14px;
+  resize: vertical;
+  border: 1px solid #e1e6ee;
+  border-radius: 9px;
+  color: #263248;
+  background: #fbfcfe;
+  font: 0.95rem/1.6 "Segoe UI", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.word-results {
+  border-top: 1px solid #edf0f4;
+}
+
+.word-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 0;
+}
+
+.word-results-heading h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.confidence-filter {
+  padding: 12px 18px 0;
+}
+
+.confidence-filter label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #536078;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.confidence-filter output {
+  color: #5368c9;
+  font-variant-numeric: tabular-nums;
+}
+
+#confidence-slider {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  accent-color: #5368c9;
+  cursor: pointer;
+}
+
+.confidence-filter p {
+  margin: 6px 0 0;
+  color: #8992a3;
+  font-size: 0.75rem;
+}
+
 .word-list {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 9px;
-  min-height: 380px;
-  max-height: 75vh;
+  min-height: 100px;
+  max-height: 35vh;
   overflow: auto;
-  padding: 18px;
+  padding: 14px 18px 18px;
 }
 
 .word-chip {
@@ -203,10 +306,10 @@ h1 {
 }
 
 .word-chip.selected {
-  border-color: #5368c9;
-  color: #3448a5;
-  background: #eef0ff;
-  box-shadow: 0 0 0 2px rgb(83 104 201 / 12%);
+  border-color: #ff8a00;
+  color: #8a4b00;
+  background: #fff5e8;
+  box-shadow: 0 0 0 2px rgb(255 138 0 / 12%);
 }
 
 .confidence {
@@ -230,7 +333,7 @@ h1 {
     grid-template-columns: 1fr;
   }
 
-  .word-list {
+  .page-text {
     min-height: 180px;
   }
 }
